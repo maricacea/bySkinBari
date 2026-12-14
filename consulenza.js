@@ -238,7 +238,7 @@
     // success
     var success = el('div', 'cform-success', { id: 'cform-success' });
     var sIcon = el('div', 'cform-success-icon'); sIcon.textContent = '✓';
-    var sTitle = el('h3', 'cform-success-title'); sTitle.textContent = 'Consulenza confermata';
+    var sTitle = el('h3', 'cform-success-title'); sTitle.textContent = 'Richiesta inviata';
     var sBody = el('p', 'cform-success-body', { id: 'cform-success-body' });
     success.appendChild(sIcon); success.appendChild(sTitle); success.appendChild(sBody);
 
@@ -504,7 +504,7 @@
     if (cal) cal.style.display = 'none';
     if (contact) contact.style.display = 'none';
     if (success) success.classList.add('cform-visible');
-    if (body) body.textContent = 'Ciao ' + nome + ' ti aspettiamo ' + dateTimeLabel(slot);
+    if (body) body.textContent = 'Grazie ' + nome + ', abbiamo ricevuto la tua richiesta di consulenza per ' + dateTimeLabel(slot).replace(/ (\d{1,2}:\d{2})$/, ' alle $1') + '. Ti scriveremo a breve per confermarla.';
     if (success) success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
